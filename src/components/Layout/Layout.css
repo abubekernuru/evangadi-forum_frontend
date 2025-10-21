@@ -1,0 +1,31 @@
+.main-layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-content {
+  flex: 1;
+  padding: var(--space-8) 0;
+  background-color: var(--bg-secondary);
+}
+
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: var(--bg-secondary);
+}
+
+.loading-spinner {
+  font-size: var(--text-xl);
+  color: var(--text-secondary);
+}
+
+@media (max-width: 768px) {
+  .main-content {
+    padding: var(--space-4) 0;
+  }
+}
+

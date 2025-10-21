@@ -1,0 +1,189 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Header */
+.header {
+  background-color: #23262a;
+  color: #e6e9eb;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+/* Layout Container */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+/* Logo */
+.logo img {
+  display: block;
+  height: 26px;
+  width: 180px;
+  object-fit: contain;
+}
+
+/* Nav Links */
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.navLink {
+  color: #e6e9eb;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+  padding: 8px 10px;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.navLink:hover {
+  color: #f90;
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+/* Ask Button */
+.askBtn {
+  background-color: #f90;
+  color: #fff !important;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 8px;
+  box-shadow: 0 3px 8px rgba(255, 153, 0, 0.3);
+  transition: all 0.2s ease;
+}
+
+.askBtn:hover {
+  background-color: #e68900;
+  transform: translateY(-2px);
+}
+
+/* Login / Logout Buttons */
+.loginBtn,
+.logoutBtn {
+  background: transparent;
+  color: #e6e9eb;
+  border: 1px solid #e6e9eb33;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.loginBtn:hover,
+.logoutBtn:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  border-color: #f90;
+}
+
+/* User Welcome Text */
+.userWelcome {
+  font-size: 0.92rem;
+  color: #ffb84d;
+  font-weight: 600;
+  margin-right: 6px;
+  background-color: rgba(255, 153, 0, 0.1);
+  padding: 6px 10px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transition: all 0.2s ease;
+}
+
+.userWelcome:hover {
+  background-color: rgba(255, 153, 0, 0.2);
+  color: #fff;
+}
+
+/* Hamburger Menu (Mobile) */
+.navToggle {
+  display: none;
+}
+
+.menuBtn {
+  display: none;
+  flex-direction: column;
+  width: 42px;
+  height: 42px;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  border-radius: 8px;
+  background: transparent;
+}
+
+.bar {
+  width: 22px;
+  height: 2px;
+  background-color: #e6e9eb;
+  margin: 3px 0;
+  border-radius: 2px;
+  transition: all 0.2s ease;
+}
+
+/* Hamburger Toggle Animation */
+.navToggle:checked + .menuBtn .bar:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.navToggle:checked + .menuBtn .bar:nth-child(2) {
+  opacity: 0;
+}
+.navToggle:checked + .menuBtn .bar:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Mobile Nav */
+@media (max-width: 720px) {
+  .container {
+    flex-wrap: wrap;
+  }
+
+  .menuBtn {
+    display: flex;
+  }
+
+  .nav {
+    flex-direction: column;
+    width: 100%;
+    background-color: #23262a;
+    border-radius: 10px;
+    overflow: hidden;
+    max-height: 0;
+    opacity: 0;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+  }
+
+  .navToggle:checked ~ .nav {
+    max-height: 400px;
+    opacity: 1;
+    padding: 10px 0;
+  }
+
+  .navLink {
+    width: 100%;
+    text-align: center;
+    padding: 10px 0;
+  }
+
+  .askBtn {
+    width: 90%;
+    margin: 0 auto;
+  }
+}
